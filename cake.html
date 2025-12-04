@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ข้อความถึงคนน่าร้ากกกกกกก❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-pink-200 via-red-200 to-purple-200 flex flex-col items-center justify-center h-screen overflow-hidden relative">
+
+    <!-- หัวใจตกแต่งพื้นหลัง -->
+    <div class="absolute top-10 left-20 text-6xl animate-pulse opacity-30">💕</div>
+    <div class="absolute top-32 right-32 text-5xl animate-bounce opacity-30">💖</div>
+    <div class="absolute bottom-20 left-40 text-7xl animate-pulse opacity-20">💗</div>
+    <div class="absolute bottom-40 right-20 text-6xl animate-bounce opacity-25">💝</div>
+
+    <!-- หัวใจหมุน -->
+    <div class="mb-8 text-8xl animate-spin-slow">🫀</div>
+
+    <h1 class="text-4xl font-bold text-pink-600 mb-6 animate-pulse drop-shadow-lg">
+        สำหรับคุณเค้ก❤️
+    </h1>
+
+    <button onclick="showLove()" 
+        class="px-8 py-4 bg-gradient-to-r from-pink-500 to-red-500 text-white text-xl font-bold rounded-full shadow-2xl hover:scale-110 hover:shadow-pink-500/50 transition-all duration-300 animate-bounce-slow">
+        กดเพื่อรับความร้ากกกกกกก 💖
+    </button>
+
+    <!-- Popup -->
+    <div id="popup" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-gradient-to-br from-white to-pink-50 p-8 rounded-3xl shadow-2xl text-center max-w-md transform scale-95 animate-popup border-4 border-pink-300">
+            
+            <!-- หัวใจเต้น -->
+            <div class="text-6xl mb-4 animate-heartbeat">💗</div>
+            
+            <p class="text-2xl font-bold mb-6 text-pink-600">ขอบคุณที่เลือกเรานะ 💗</p>
+            
+            <div class="relative">
+                <img id="loveImg" 
+                     src="i love you 3000.png" 
+                     class="w-64 mx-auto rounded-2xl shadow-2xl border-4 border-pink-200 transform hover:scale-105 transition-transform">
+                
+                <!-- หัวใจรอบรูป -->
+                <div class="absolute -top-4 -left-4 text-3xl animate-bounce">💕</div>
+                <div class="absolute -top-4 -right-4 text-3xl animate-bounce delay-100">💖</div>
+                <div class="absolute -bottom-4 -left-4 text-3xl animate-bounce delay-200">💝</div>
+                <div class="absolute -bottom-4 -right-4 text-3xl animate-bounce delay-300">❤️</div>
+            </div>
+            
+            <button onclick="closePopup()" 
+                class="mt-6 px-6 py-3 bg-gradient-to-r from-red-400 to-pink-500 text-white font-bold rounded-full shadow-lg hover:scale-110 hover:shadow-red-300 transition-all duration-300">
+                จุ๊บบบบ ✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // เอฟเฟคหัวใจลอยหลากสี
+        function heartEffect() {
+            const hearts = ["❤️", "💕", "💖", "💗", "💝", "💘"];
+            const heart = document.createElement("div");
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.position = "fixed";
+            heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = window.innerHeight + "px";
+            heart.style.animation = "float 3s linear";
+            heart.style.pointerEvents = "none";
+            heart.style.zIndex = "10";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        setInterval(heartEffect, 400);
+
+        // เปิดป๊อปอัป
+        function showLove() {
+            document.getElementById("popup").classList.remove("hidden");
+            
+            // เอฟเฟคหัวใจระเบิด
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createExplosionHeart();
+                }, i * 50);
+            }
+        }
+
+        // หัวใจระเบิดจากกลางหน้าจอ
+        function createExplosionHeart() {
+            const heart = document.createElement("div");
+            heart.innerHTML = "💖";
+            heart.style.position = "fixed";
+            heart.style.fontSize = "30px";
+            heart.style.left = "50%";
+            heart.style.top = "50%";
+            heart.style.pointerEvents = "none";
+            heart.style.zIndex = "100";
+            
+            const angle = Math.random() * 360;
+            const distance = Math.random() * 300 + 100;
+            
+            heart.style.animation = `explode 1.5s ease-out`;
+            heart.style.setProperty('--angle', angle + 'deg');
+            heart.style.setProperty('--distance', distance + 'px');
+            
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        }
+
+        // ปิดป๊อปอัป
+        function closePopup() {
+            document.getElementById("popup").classList.add("hidden");
+        }
+    </script>
+
+    <style>
+        @keyframes float {
+            from { 
+                transform: translateY(0) rotate(0deg); 
+                opacity: 1; 
+            }
+            to { 
+                transform: translateY(-300px) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        @keyframes popup {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(720deg) translateY(var(--distance)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .animate-popup {
+            animation: popup 0.5s ease-out;
+        }
+
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+
+        .animate-bounce-slow {
+            animation: bounce-slow 2s ease-in-out infinite;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+    </style>
+
+</body>
+</html>
